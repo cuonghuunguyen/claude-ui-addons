@@ -90,7 +90,7 @@ html[data-theme="addon:neon-city:neon"]::after {
     pointer-events: none;
     background: url("images/street.webp") center / cover no-repeat;
 }
-html[data-theme="addon:neon-city:neon"].dark::after { background-image: url("images/tower.jpg"); opacity: 0; }
+html[data-theme="addon:neon-city:neon"].dark::after { background-image: url("images/tower.jpg"); opacity: .5; }
 html[data-theme="addon:neon-city:neon"]:not(.dark)::before { background-image: url("images/day.jpg"); }
 html[data-theme="addon:neon-city:neon"]:not(.dark)::after { display: none; }
 /* Veil: darkens / lightens the pictures under the panels (readability), edge vignette; its opacity shimmers. */
@@ -515,16 +515,16 @@ html[data-theme="addon:neon-city:neon"]:not(.dark)::after { display: none; }
     --nx-load: #7a4d00;
     --nx-done: #007a45;
 }
-:root[data-theme="addon:neon-city:neon"] svg:is([class*="animate-spin"], .lucide-loader-circle) { animation: none; background: var(--nx-target) center / contain no-repeat; }
+:root[data-theme="addon:neon-city:neon"] svg:is([class*="animate-spin"], .lucide-loader-circle) { animation: none; background: var(--nx-target-still) center / contain no-repeat; }
 :root[data-theme="addon:neon-city:neon"].dark svg:is([class*="animate-spin"], .lucide-loader-circle) { filter: drop-shadow(0 0 2px rgb(255 184 0 / .45)); }
 :root[data-theme="addon:neon-city:neon"] svg:is([class*="animate-spin"], .lucide-loader-circle) > * { display: none; }
-:root[data-theme="addon:neon-city:neon"] svg:is([class*="animate-spin"], .lucide-loader-circle).absolute { background-image: var(--nx-target-frame); }
+:root[data-theme="addon:neon-city:neon"] svg:is([class*="animate-spin"], .lucide-loader-circle).absolute { background-image: var(--nx-target-frame-still); }
 /* Done (a tool row's spinner turns into its check): green brackets at rest around a diamond with the check; it pops in once with a shockwave ring. */
 :root[data-theme="addon:neon-city:neon"] [data-part="tool-card"] :is([data-part="done-icon"], span[data-state="output-available"]:not(:has(> [data-part="done-icon"]))) { position: relative; }
 :root[data-theme="addon:neon-city:neon"] [data-part="tool-card"] :is([data-part="done-icon"], span[data-state="output-available"]:not(:has(> [data-part="done-icon"]))) > svg.lucide-check { background: var(--nx-target-done) center / contain no-repeat; }
 :root[data-theme="addon:neon-city:neon"] [data-part="tool-card"] :is([data-part="done-icon"], span[data-state="output-available"]:not(:has(> [data-part="done-icon"]))) > svg.lucide-check > * { display: none; }
 /* Thinking chip: the target before the label; the label rotates through HUD phrases (CSS content; the element keeps its own text), amber, mono, bold. */
-:root[data-theme="addon:neon-city:neon"] [data-part="thinking"] { padding-left: 24px; background: var(--nx-target) 5px center / 15px 15px no-repeat, linear-gradient(90deg, color-mix(in srgb, var(--nx-pink) 12%, transparent), transparent 40%); }
+:root[data-theme="addon:neon-city:neon"] [data-part="thinking"] { padding-left: 24px; background: var(--nx-target-still) 5px center / 15px 15px no-repeat, linear-gradient(90deg, color-mix(in srgb, var(--nx-pink) 12%, transparent), transparent 40%); }
 :root[data-theme="addon:neon-city:neon"] [data-part="thinking"] > span { --color-muted-foreground: var(--nx-load); --muted-foreground: var(--nx-load); font-size: 0; }
 :root[data-theme="addon:neon-city:neon"] [data-part="thinking"] > span::after { content: "SYNCING NEURAL CORTEX..."; font-family: var(--nx-mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 @media (prefers-reduced-motion: no-preference) {
@@ -542,6 +542,14 @@ html[data-theme="addon:neon-city:neon"]:not(.dark)::after { display: none; }
     }
     @keyframes neon-city-nx-done-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
     @keyframes neon-city-nx-shock { from { transform: scale(.35); opacity: .95; } to { transform: scale(1.42); opacity: 0; } }
+    /* The target's sway as a CSS animation (rotate / scale properties, so a transform on the icon stays): the app's frame cap owns it.
+       SMIL inside the background image ran at the display rate where nothing could cap it. */
+    @keyframes neon-city-nx-sway {
+        0%, 100% { rotate: 0deg; scale: 1.08; animation-timing-function: ease-in-out; }
+        40% { rotate: 6deg; scale: .92; animation-timing-function: ease-in-out; }
+        75% { rotate: -4deg; scale: 1.02; animation-timing-function: ease-in-out; }
+    }
+    :root[data-theme="addon:neon-city:neon"] svg:is([class*="animate-spin"], .lucide-loader-circle) { animation: neon-city-nx-sway 2.8s infinite; }
     :root[data-theme="addon:neon-city:neon"] [data-part="thinking"] > span::after { animation: neon-city-nx-words 30s steps(1, end) infinite; }
     :root[data-theme="addon:neon-city:neon"] [data-part="tool-card"] :is([data-part="done-icon"], span[data-state="output-available"]:not(:has(> [data-part="done-icon"]))) > svg.lucide-check { animation: neon-city-nx-done-pop .45s cubic-bezier(.175, .885, .32, 1.275) both; }
     :root[data-theme="addon:neon-city:neon"] [data-part="tool-card"] :is([data-part="done-icon"], span[data-state="output-available"]:not(:has(> [data-part="done-icon"])))::after {
@@ -760,8 +768,6 @@ html[data-theme="addon:neon-city:neon"]:not(.dark)::after { display: none; }
 
 /* ---------- Motion (transform / opacity only, reduced motion: none). ---------- */
 @media (prefers-reduced-motion: no-preference) {
-    @keyframes neon-city-fade { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
-    @keyframes neon-city-pan { 0%, 100% { transform: scale(1.02) translate3d(-1%, 0, 0); } 50% { transform: scale(1.06) translate3d(1%, -1%, 0); } }
     @keyframes neon-city-neon-spin { to { --neon-city-a: 360deg; } }
     @keyframes neon-city-neon-breathe {
         0%, 100% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nx-pink) 20%, transparent), 0 0 6px color-mix(in srgb, var(--nx-pink) 10%, transparent); }
@@ -771,7 +777,6 @@ html[data-theme="addon:neon-city:neon"]:not(.dark)::after { display: none; }
     @keyframes neon-city-neon-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
     @keyframes neon-city-neon-rain-a { from { transform: rotate(12deg) translate3d(0, -400px, 0); } to { transform: rotate(12deg) translate3d(0, 0, 0); } }
     @keyframes neon-city-neon-rain-b { from { transform: rotate(12deg) translate3d(0, -300px, 0); } to { transform: rotate(12deg) translate3d(0, 0, 0); } }
-    @keyframes neon-city-neon-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
     @keyframes neon-city-neon-pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 4px var(--success); } 50% { opacity: .55; box-shadow: 0 0 12px var(--success), 0 0 2px var(--success); } }
     @keyframes neon-city-neon-glitch {
         0%, 84%, 100% { transform: none; text-shadow: none; clip-path: none; }
@@ -784,9 +789,6 @@ html[data-theme="addon:neon-city:neon"]:not(.dark)::after { display: none; }
     }
     @keyframes neon-city-neon-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 
-    html[data-theme="addon:neon-city:neon"]::before { animation: neon-city-pan 70s ease-in-out infinite; }
-    html[data-theme="addon:neon-city:neon"].dark::after { animation: neon-city-fade 40s ease-in-out infinite, neon-city-pan 70s ease-in-out infinite reverse; }
-    :root[data-theme="addon:neon-city:neon"] #root::after { animation: neon-city-neon-shimmer 5s ease-in-out infinite; }
     :root[data-theme="addon:neon-city:neon"] div:has(> header[data-part="titlebar"])::before { animation: neon-city-neon-rain-b 2s steps(50) infinite; }
     :root[data-theme="addon:neon-city:neon"] div:has(> header[data-part="titlebar"])::after { animation: neon-city-neon-rain-a 1.3s steps(32) infinite; }
     :root[data-theme="addon:neon-city:neon"] [data-part="prompt-box"]:focus-within::before { animation: neon-city-neon-spin 4s linear infinite; }
@@ -825,11 +827,10 @@ html[data-theme="addon:neon-city:neon"]:not(.dark)::after { display: none; }
     :root[data-theme="addon:neon-city:neon"][data-opt-rain-light="on"]:not(.dark) div:has(> header[data-part="titlebar"])::before { opacity: .06; }
 }
 
-/* Rain option off (data-opt-rain, theme option "rain"): every rain layer goes (animations with them) and the shimmer of the veil;
+/* Rain option off (data-opt-rain, theme option "rain"): every rain layer goes (animations with them);
    the pictures, the veil's darkening and the HUD stay. */
 :root[data-theme="addon:neon-city:neon"][data-opt-rain="off"] div:has(> header[data-part="titlebar"])::before,
 :root[data-theme="addon:neon-city:neon"][data-opt-rain="off"] div:has(> header[data-part="titlebar"])::after { display: none; }
-:root[data-theme="addon:neon-city:neon"][data-opt-rain="off"] #root::after { animation: none; }
 
 /* Extra tokens the addon manifest cannot carry: graph lanes and context colours (same hues as the built-in Neon). */
 :root[data-theme="addon:neon-city:neon"].dark {

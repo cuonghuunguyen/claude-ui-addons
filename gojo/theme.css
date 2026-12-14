@@ -30,7 +30,7 @@
 :root [data-part="tool-card"],
 :root [data-part="permission-panel"],
 :root [data-part="side-panel"] { background: color-mix(in srgb, var(--card) 90%, transparent); border-color: var(--border); }
-:root [data-part="tab"] { overflow: clip; border-radius: 8px; }
+:root [data-part="tab"] { overflow: clip; border-radius: 3px 12px 3px 12px; font-family: "gojo-display", var(--font-sans, system-ui); letter-spacing: .05em; }
 :root [data-part="tab"][data-state="running"] { box-shadow: inset 0 -2px 0 var(--primary); }
 :root [data-part="send"] { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 var(--manga-shadow); }
 
@@ -145,7 +145,7 @@
 :root [data-part="user-message"] > .is-user > div::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: repeating-linear-gradient(115deg, transparent 0 8px, color-mix(in srgb, var(--ink) 14%, transparent) 8px 9px); -webkit-mask-image: linear-gradient(270deg, #000, transparent 42%); mask-image: linear-gradient(270deg, #000, transparent 42%); }
 /* agent text: quiet blue bubble (thin border, edge bar), mirrored tail; loud styles are kept for the user bubble, prompt box and permission panel */
 :root [data-part="assistant-text"] { border-radius: 20px 20px 20px 3px; border: 2px solid color-mix(in srgb, #2fb4ff 80%, var(--ink)); padding: 12px 18px; background: color-mix(in srgb, #2fb4ff 16%, color-mix(in srgb, var(--card) 80%, transparent)); box-shadow: 3px 3px 0 var(--manga-shadow); }
-:root [data-part="tab"][aria-selected="true"], :root [data-part="tab"][data-active] { box-shadow: 0 0 0 1.5px var(--ink), 2px 2px 0 var(--manga-shadow); }
+:root [data-part="tab"][aria-selected="true"], :root [data-part="tab"][data-active] { background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 30%, transparent), color-mix(in srgb, var(--primary) 6%, transparent)); box-shadow: 0 0 0 1.5px var(--ink), inset 4px 0 0 var(--primary); }
 :root [aria-current="page"] { box-shadow: inset 4px 0 0 var(--ink); }
 :root [data-slot="tooltip-content"] { box-shadow: 0 0 0 1.5px var(--ink), 3px 3px 0 var(--manga-shadow); border-radius: 2px; }
 :root [data-streamdown="code-block"] { box-shadow: 0 0 0 1.5px var(--ink), 3px 3px 0 var(--manga-shadow); }

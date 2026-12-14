@@ -1,0 +1,10 @@
+{
+  "name": "pets",
+  "version": "1.0.0",
+  "description": "Pets: a pixel cat, dog and duckling run back and forth along the bottom of the window. They run while Claude works, hop with \"!\" when it waits for you, hop with a heart when a turn ends, and fall asleep after 90 s of quiet. Typing wakes them. Works with every theme.",
+  "claudeUi": ">=1.7",
+  "capabilities": ["ui.effect"],
+  "effects": [
+    { "id": "pets", "target": "window", "entry": "pets.html", "watch": ["data-phase"] }
+  ]
+}
